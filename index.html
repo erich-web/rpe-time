@@ -6,453 +6,43 @@
   <title>Rotinas Back Office - Grupo RPE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans&family=Spectral&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --color-black: #0F0F0F;
-      --color-dark-gray: #1A1A1A;
-      --color-space-gray: #313131;
-      --color-light-gray: #F5F4F0;
-      --color-off-white: #FFFFFF;
-      --color-green: #00B73D;
-      --color-green-light: #F0F9F5;
-
-      --font-display: 'Anton', sans-serif;
-      --font-highlight: 'Spectral', serif;
-      --font-body: 'DM Sans', sans-serif;
-
-      --space-2: 8px;
-      --space-3: 12px;
-      --space-4: 16px;
-      --space-5: 20px;
-      --space-6: 24px;
-      --space-8: 32px;
-      --space-10: 40px;
-
-      --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-      --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--color-light-gray);
-      color: var(--color-black);
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: var(--space-5);
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--color-black) 0%, var(--color-dark-gray) 100%);
-      color: var(--color-off-white);
-      padding: var(--space-10);
-      margin-bottom: var(--space-10);
-      border-bottom: 4px solid var(--color-green);
-    }
-
-    header h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 5vw, 3.5rem);
-      margin-bottom: var(--space-3);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-weight: 900;
-    }
-
-    header p {
-      font-family: var(--font-highlight);
-      font-size: 1.25rem;
-      opacity: 0.95;
-      font-weight: 300;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: var(--space-6);
-      margin-top: var(--space-8);
-    }
-
-    .stat {
-      background: rgba(255, 255, 255, 0.1);
-      padding: var(--space-6);
-      border-left: 4px solid var(--color-green);
-      backdrop-filter: blur(10px);
-    }
-
-    .stat-number {
-      font-family: var(--font-display);
-      font-size: 2.5em;
-      color: var(--color-green);
-      margin-bottom: var(--space-2);
-    }
-
-    .stat-label {
-      font-size: 0.9em;
-      opacity: 0.9;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .filters {
-      display: flex;
-      gap: var(--space-4);
-      flex-wrap: wrap;
-      margin-bottom: var(--space-8);
-      justify-content: center;
-    }
-
-    .filter-btn {
-      padding: var(--space-4) var(--space-6);
-      border: 2px solid var(--color-black);
-      background: var(--color-off-white);
-      color: var(--color-black);
-      cursor: pointer;
-      font-family: var(--font-body);
-      font-weight: 600;
-      transition: var(--transition-base);
-      text-transform: uppercase;
-      font-size: 0.9em;
-      letter-spacing: 1px;
-    }
-
-    .filter-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    .filter-btn.active {
-      background: var(--color-green);
-      color: var(--color-off-white);
-      border-color: var(--color-green);
-    }
-
-    .org-chart {
-      background: var(--color-off-white);
-      padding: var(--space-8);
-      margin-bottom: var(--space-8);
-      border: 2px solid var(--color-black);
-    }
-
-    .org-chart h2 {
-      font-family: var(--font-display);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: var(--space-8);
-      color: var(--color-black);
-    }
-
-    .org-level {
-      display: flex;
-      justify-content: center;
-      gap: var(--space-6);
-      margin-bottom: var(--space-8);
-      flex-wrap: wrap;
-    }
-
-    .org-card {
-      background: var(--color-black);
-      color: var(--color-off-white);
-      padding: var(--space-5);
-      text-align: center;
-      min-width: 150px;
-      cursor: pointer;
-      transition: var(--transition-base);
-      border: 2px solid var(--color-green);
-    }
-
-    .org-card:hover {
-      transform: scale(1.08);
-      background: var(--color-green);
-      color: var(--color-black);
-    }
-
-    .org-card-name {
-      font-family: var(--font-display);
-      font-weight: bold;
-      font-size: 1em;
-      margin-bottom: var(--space-2);
-      text-transform: uppercase;
-    }
-
-    .org-card-title {
-      font-family: var(--font-highlight);
-      font-size: 0.9em;
-      opacity: 0.95;
-    }
-
-    .employees-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: var(--space-6);
-      margin-bottom: var(--space-8);
-    }
-
-    .employee-card {
-      background: var(--color-off-white);
-      overflow: hidden;
-      border: 2px solid var(--color-black);
-      transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
-    }
-
-    .employee-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
-      border-color: var(--color-green);
-    }
-
-    .employee-header {
-      background: var(--color-black);
-      color: var(--color-off-white);
-      padding: var(--space-6);
-      display: flex;
-      align-items: center;
-      gap: var(--space-5);
-    }
-
-    .avatar {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: var(--color-green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 1.3em;
-      color: var(--color-black);
-      flex-shrink: 0;
-    }
-
-    .employee-info {
-      flex: 1;
-    }
-
-    .employee-name {
-      font-family: var(--font-display);
-      font-weight: bold;
-      font-size: 1rem;
-      margin-bottom: var(--space-2);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .employee-title {
-      font-family: var(--font-highlight);
-      font-size: 0.9em;
-      opacity: 0.95;
-    }
-
-    .employee-body {
-      padding: var(--space-6);
-    }
-
-    .department-badge {
-      display: inline-block;
-      background: var(--color-space-gray);
-      color: var(--color-green);
-      padding: var(--space-2) var(--space-4);
-      font-size: 0.85em;
-      margin-bottom: var(--space-5);
-      font-weight: 600;
-      border: 1px solid var(--color-green);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .objective-section {
-      background: var(--color-green-light);
-      border-left: 4px solid var(--color-green);
-      padding: var(--space-4);
-      margin-bottom: var(--space-5);
-      border-radius: 2px;
-    }
-
-    .section-label {
-      font-family: var(--font-display);
-      font-weight: bold;
-      color: var(--color-black);
-      margin-bottom: var(--space-3);
-      font-size: 0.85em;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .objective-text {
-      color: var(--color-black);
-      font-size: 0.95em;
-      line-height: 1.6;
-    }
-
-    .description {
-      color: var(--color-dark-gray);
-      font-size: 0.95em;
-      margin-bottom: var(--space-5);
-      line-height: 1.6;
-    }
-
-    .tabs {
-      display: flex;
-      gap: var(--space-2);
-      margin-bottom: var(--space-4);
-      border-bottom: 2px solid var(--color-space-gray);
-    }
-
-    .tab-button {
-      padding: var(--space-3) var(--space-4);
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: 0.85em;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--color-dark-gray);
-      border-bottom: 2px solid transparent;
-      transition: var(--transition-fast);
-      margin-bottom: -2px;
-    }
-
-    .tab-button:hover {
-      color: var(--color-black);
-    }
-
-    .tab-button.active {
-      color: var(--color-green);
-      border-bottom-color: var(--color-green);
-    }
-
-    .tab-content {
-      display: none;
-    }
-
-    .tab-content.active {
-      display: block;
-      animation: fadeIn 150ms ease-in;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-
-    .routines {
-      list-style: none;
-      border-left: 3px solid var(--color-green);
-      padding-left: var(--space-4);
-    }
-
-    .routines li {
-      color: var(--color-dark-gray);
-      font-size: 0.9em;
-      margin-bottom: var(--space-3);
-      line-height: 1.5;
-      position: relative;
-      padding-left: var(--space-4);
-    }
-
-    .routines li:before {
-      content: "•";
-      color: var(--color-green);
-      font-weight: bold;
-      position: absolute;
-      left: 0;
-    }
-
-    .routine-count {
-      display: inline-block;
-      background: var(--color-green);
-      color: var(--color-off-white);
-      padding: 2px 6px;
-      border-radius: 3px;
-      font-size: 0.75em;
-      margin-left: var(--space-2);
-      font-weight: 700;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: var(--space-8);
-      color: var(--color-dark-gray);
-    }
-
-    .loading {
-      text-align: center;
-      padding: var(--space-10);
-      color: var(--color-dark-gray);
-      font-family: var(--font-body);
-    }
-
-    .loading-spinner {
-      display: inline-block;
-      width: 40px;
-      height: 40px;
-      border: 4px solid var(--color-light-gray);
-      border-top: 4px solid var(--color-green);
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin {
-      0% {
-        transform: rotate(0deg);
-      }
-      100% {
-        transform: rotate(360deg);
-      }
-    }
-
-    footer {
-      text-align: center;
-      padding: var(--space-8);
-      border-top: 2px solid var(--color-black);
-      color: var(--color-dark-gray);
-      font-size: 0.9em;
-      margin-top: var(--space-10);
-    }
-
-    @media (max-width: 768px) {
-      header {
-        padding: var(--space-6);
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      .employees-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .org-level {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .filters {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .filter-btn {
-        width: 100%;
-      }
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: #F5F4F0; color: #0F0F0F; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    header { background: linear-gradient(135deg, #0F0F0F, #1A1A1A); color: #fff; padding: 40px; margin-bottom: 40px; border-bottom: 4px solid #00B73D; }
+    header h1 { font-family: 'Anton', sans-serif; font-size: 3em; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 3px; }
+    header p { font-family: 'Spectral', serif; font-size: 1.25em; opacity: 0.95; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 30px; }
+    .stat { background: rgba(255,255,255,0.1); padding: 20px; border-left: 4px solid #00B73D; }
+    .stat-number { font-family: 'Anton', sans-serif; font-size: 2.5em; color: #00B73D; margin-bottom: 10px; }
+    .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; justify-content: center; }
+    .filter-btn { padding: 12px 20px; border: 2px solid #0F0F0F; background: #fff; color: #0F0F0F; cursor: pointer; font-weight: 600; transition: all 250ms; }
+    .filter-btn.active { background: #00B73D; color: #fff; border-color: #00B73D; }
+    .employees-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+    .employee-card { background: #fff; border: 2px solid #0F0F0F; overflow: hidden; transition: all 250ms; }
+    .employee-card:hover { transform: translateY(-8px); box-shadow: 0 12px 32px rgba(0,0,0,0.15); border-color: #00B73D; }
+    .employee-header { background: #0F0F0F; color: #fff; padding: 20px; display: flex; gap: 15px; align-items: center; }
+    .avatar { width: 60px; height: 60px; background: #00B73D; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000; font-weight: bold; }
+    .employee-name { font-family: 'Anton', sans-serif; text-transform: uppercase; margin-bottom: 5px; }
+    .employee-body { padding: 20px; }
+    .department-badge { display: inline-block; background: #313131; color: #00B73D; padding: 5px 10px; font-size: 0.85em; margin-bottom: 15px; font-weight: 600; border: 1px solid #00B73D; text-transform: uppercase; }
+    .objective-section { background: #F0F9F5; border-left: 4px solid #00B73D; padding: 15px; margin-bottom: 15px; }
+    .section-label { font-family: 'Anton', sans-serif; font-weight: bold; color: #000; margin-bottom: 10px; font-size: 0.85em; text-transform: uppercase; }
+    .tabs { display: flex; gap: 5px; margin-bottom: 15px; border-bottom: 2px solid #313131; }
+    .tab-button { padding: 10px 15px; background: none; border: none; cursor: pointer; font-weight: 600; font-size: 0.85em; text-transform: uppercase; color: #1A1A1A; border-bottom: 2px solid transparent; transition: all 150ms; }
+    .tab-button.active { color: #00B73D; border-bottom-color: #00B73D; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .routines { list-style: none; border-left: 3px solid #00B73D; padding-left: 15px; }
+    .routines li { color: #1A1A1A; font-size: 0.9em; margin-bottom: 10px; }
+    .routine-count { background: #00B73D; color: #fff; padding: 2px 6px; border-radius: 3px; font-size: 0.75em; margin-left: 8px; font-weight: 700; }
+    .loading { text-align: center; padding: 40px; }
+    .spinner { display: inline-block; width: 40px; height: 40px; border: 4px solid #F5F4F0; border-top: 4px solid #00B73D; border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    footer { text-align: center; padding: 30px; border-top: 2px solid #0F0F0F; color: #1A1A1A; margin-top: 40px; }
+    @media (max-width: 768px) { .employees-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -475,250 +65,151 @@
         </div>
       </div>
     </header>
-
     <div class="filters" id="filters"></div>
-
-    <div class="org-chart" id="orgChart"></div>
-
     <div id="content">
       <div class="loading">
-        <div class="loading-spinner"></div>
-        <p style="margin-top: var(--space-5);">Carregando dados...</p>
+        <div class="spinner"></div>
+        <p style="margin-top: 20px;">Carregando dados...</p>
       </div>
     </div>
-
     <footer>
       <p>© 2026 Grupo RPE - Todos os direitos reservados</p>
     </footer>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const SUPABASE_URL = 'https://jiagjzhldrhemxrvfvey.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_Ysd3ctYx0ttiN27aUHVfwg_GsC35goJ';
-
-    let supabase;
-    let allEmployees = [];
-    let allDepartments = [];
-    let currentFilter = 'all';
-
-    async function initSupabase() {
+    function startApp() {
+      const SUPABASE_URL = 'https://jiagjzhldrhemxrvfvey.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_Ysd3ctYx0ttiN27aUHVfwg_GsC35goJ';
       const { createClient } = window.supabase;
-      supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-    }
+      const client = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    async function loadData() {
-      try {
-        await initSupabase();
+      let allEmployees = [];
+      let allDepartments = [];
+      let currentFilter = 'all';
 
-        const { data: departments } = await supabase
-          .from('departments')
-          .select('*')
-          .order('name');
-        allDepartments = departments || [];
+      async function loadData() {
+        try {
+          const { data: departments } = await client.from('departments').select('*').order('name');
+          allDepartments = departments || [];
 
-        const { data: employees } = await supabase
-          .from('employees')
-          .select('id, name, title, description, objective, department_id, level, reports_to_id, routines_daily, routines_weekly, routines_monthly, departments(name)')
-          .order('name');
-        allEmployees = employees || [];
+          const { data: employees } = await client
+            .from('employees')
+            .select('id, name, title, description, objective, department_id, level, routines_daily, routines_weekly, routines_monthly, departments(name)')
+            .order('name');
+          allEmployees = employees || [];
 
-        const totalRoutines = allEmployees.reduce((sum, emp) => {
-          const daily = (emp.routines_daily || []).length;
-          const weekly = (emp.routines_weekly || []).length;
-          const monthly = (emp.routines_monthly || []).length;
-          return sum + daily + weekly + monthly;
-        }, 0);
+          const totalRoutines = allEmployees.reduce((sum, emp) => {
+            return sum + (emp.routines_daily || []).length + (emp.routines_weekly || []).length + (emp.routines_monthly || []).length;
+          }, 0);
 
-        document.getElementById('stat-employees').textContent = allEmployees.length;
-        document.getElementById('stat-departments').textContent = allDepartments.length;
-        document.getElementById('stat-routines').textContent = totalRoutines;
+          document.getElementById('stat-employees').textContent = allEmployees.length;
+          document.getElementById('stat-departments').textContent = allDepartments.length;
+          document.getElementById('stat-routines').textContent = totalRoutines;
 
-        createFilters();
-        renderOrgChart();
-        renderEmployees();
-      } catch (err) {
-        console.error('Erro ao carregar dados:', err);
-        document.getElementById('content').innerHTML = '<div class="empty-state"><p>⚠️ Erro ao carregar dados. Verifique a conexão.</p></div>';
-      }
-    }
-
-    function createFilters() {
-      const filterDiv = document.getElementById('filters');
-      filterDiv.innerHTML = '';
-
-      const allBtn = document.createElement('button');
-      allBtn.className = 'filter-btn active';
-      allBtn.textContent = 'Todos';
-      allBtn.onclick = () => setFilter('all');
-      filterDiv.appendChild(allBtn);
-
-      allDepartments.forEach(dept => {
-        const btn = document.createElement('button');
-        btn.className = 'filter-btn';
-        btn.textContent = dept.name;
-        btn.setAttribute('data-dept', dept.id);
-        btn.onclick = () => setFilter(dept.id);
-        filterDiv.appendChild(btn);
-      });
-    }
-
-    function setFilter(filter) {
-      currentFilter = filter;
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-      document.querySelector(`[data-dept="${filter}"]`)?.classList.add('active') || document.querySelector('[data-dept="all"]')?.classList.add('active') || document.querySelectorAll('.filter-btn')[0].classList.add('active');
-      renderEmployees();
-    }
-
-    function renderOrgChart() {
-      const chart = document.getElementById('orgChart');
-      const levels = [1, 2, 3, 4, 5, 6];
-
-      chart.innerHTML = '<h2>📊 Hierarquia Organizacional</h2>';
-
-      levels.forEach(level => {
-        const levelEmployees = allEmployees.filter(e => e.level === level);
-        if (levelEmployees.length > 0) {
-          const levelDiv = document.createElement('div');
-          levelDiv.className = 'org-level';
-
-          levelEmployees.forEach(emp => {
-            const card = document.createElement('div');
-            card.className = 'org-card';
-            card.innerHTML = `
-              <div class="org-card-name">${emp.name}</div>
-              <div class="org-card-title">${emp.title}</div>
-            `;
-            card.onclick = () => {
-              if (emp.department_id) {
-                currentFilter = emp.department_id;
-                const btn = document.querySelector(`[data-dept="${emp.department_id}"]`);
-                if (btn) {
-                  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                  btn.classList.add('active');
-                }
-              }
-              renderEmployees();
-            };
-            levelDiv.appendChild(card);
-          });
-
-          chart.appendChild(levelDiv);
+          createFilters();
+          renderEmployees();
+        } catch (err) {
+          console.error('Erro:', err);
+          document.getElementById('content').innerHTML = '<div class="loading"><p>⚠️ Erro ao carregar dados</p></div>';
         }
-      });
-    }
-
-    function renderEmployees() {
-      const content = document.getElementById('content');
-      let filtered = allEmployees;
-
-      if (currentFilter !== 'all') {
-        filtered = allEmployees.filter(e => e.department_id === currentFilter);
       }
 
-      if (filtered.length === 0) {
-        content.innerHTML = '<div class="empty-state">Nenhum colaborador encontrado neste departamento.</div>';
-        return;
+      function createFilters() {
+        const filterDiv = document.getElementById('filters');
+        const allBtn = document.createElement('button');
+        allBtn.className = 'filter-btn active';
+        allBtn.textContent = 'Todos';
+        allBtn.onclick = () => setFilter('all');
+        filterDiv.appendChild(allBtn);
+
+        allDepartments.forEach(dept => {
+          const btn = document.createElement('button');
+          btn.className = 'filter-btn';
+          btn.textContent = dept.name;
+          btn.setAttribute('data-dept', dept.id);
+          btn.onclick = () => setFilter(dept.id);
+          filterDiv.appendChild(btn);
+        });
       }
 
-      content.innerHTML = '<div class="employees-grid" id="grid"></div>';
-      const grid = document.getElementById('grid');
+      function setFilter(filter) {
+        currentFilter = filter;
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        (document.querySelector(`[data-dept="${filter}"]`) || document.querySelectorAll('.filter-btn')[0]).classList.add('active');
+        renderEmployees();
+      }
 
-      filtered.forEach(emp => {
-        const card = document.createElement('div');
-        card.className = 'employee-card';
-        const deptName = emp.departments?.name || 'Sem departamento';
-        const initials = emp.name
-          .split(' ')
-          .map(n => n[0])
-          .join('')
-          .toUpperCase()
-          .slice(0, 2);
+      function renderEmployees() {
+        const filtered = currentFilter === 'all' ? allEmployees : allEmployees.filter(e => e.department_id === currentFilter);
+        const content = document.getElementById('content');
 
-        const dailyRoutines = emp.routines_daily || [];
-        const weeklyRoutines = emp.routines_weekly || [];
-        const monthlyRoutines = emp.routines_monthly || [];
+        if (filtered.length === 0) {
+          content.innerHTML = '<div class="loading">Nenhum colaborador encontrado</div>';
+          return;
+        }
 
-        card.innerHTML = `
-          <div class="employee-header">
-            <div class="avatar">${initials}</div>
-            <div class="employee-info">
-              <div class="employee-name">${emp.name}</div>
-              <div class="employee-title">${emp.title}</div>
-            </div>
-          </div>
-          <div class="employee-body">
-            <div class="department-badge">${deptName}</div>
+        content.innerHTML = '<div class="employees-grid" id="grid"></div>';
+        filtered.forEach(emp => {
+          const grid = document.getElementById('grid');
+          const card = document.createElement('div');
+          card.className = 'employee-card';
+          const initials = emp.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+          const daily = emp.routines_daily || [];
+          const weekly = emp.routines_weekly || [];
+          const monthly = emp.routines_monthly || [];
 
-            ${emp.objective ? `
-              <div class="objective-section">
-                <div class="section-label">🎯 Objetivo</div>
-                <div class="objective-text">${emp.objective}</div>
+          card.innerHTML = `
+            <div class="employee-header">
+              <div class="avatar">${initials}</div>
+              <div>
+                <div class="employee-name">${emp.name}</div>
+                <div style="font-family: 'Spectral', serif; font-size: 0.9em; opacity: 0.95;">${emp.title}</div>
               </div>
-            ` : ''}
-
-            ${emp.description ? `
-              <div style="margin-bottom: var(--space-5);">
-                <div class="section-label">📝 Descrição</div>
-                <div class="description">${emp.description}</div>
+            </div>
+            <div class="employee-body">
+              <div class="department-badge">${emp.departments?.name || 'Sem departamento'}</div>
+              ${emp.objective ? `<div class="objective-section"><div class="section-label">🎯 Objetivo</div><div>${emp.objective}</div></div>` : ''}
+              ${emp.description ? `<div style="margin-bottom: 15px;"><div class="section-label">📝 Descrição</div><div style="font-size: 0.95em; color: #1A1A1A;">${emp.description}</div></div>` : ''}
+              <div class="tabs">
+                <button class="tab-button active" onclick="switchTab(event, '${emp.id}-daily')">Diárias <span class="routine-count">${daily.length}</span></button>
+                <button class="tab-button" onclick="switchTab(event, '${emp.id}-weekly')">Semanais <span class="routine-count">${weekly.length}</span></button>
+                <button class="tab-button" onclick="switchTab(event, '${emp.id}-monthly')">Mensais <span class="routine-count">${monthly.length}</span></button>
               </div>
-            ` : ''}
-
-            <div class="tabs">
-              <button class="tab-button active" onclick="switchTab(event, '${emp.id}-daily')">
-                Diárias <span class="routine-count">${dailyRoutines.length}</span>
-              </button>
-              <button class="tab-button" onclick="switchTab(event, '${emp.id}-weekly')">
-                Semanais <span class="routine-count">${weeklyRoutines.length}</span>
-              </button>
-              <button class="tab-button" onclick="switchTab(event, '${emp.id}-monthly')">
-                Mensais <span class="routine-count">${monthlyRoutines.length}</span>
-              </button>
+              <div id="${emp.id}-daily" class="tab-content active">
+                <ul class="routines">${daily.map(r => `<li>${r}</li>`).join('')}</ul>
+              </div>
+              <div id="${emp.id}-weekly" class="tab-content">
+                <ul class="routines">${weekly.map(r => `<li>${r}</li>`).join('')}</ul>
+              </div>
+              <div id="${emp.id}-monthly" class="tab-content">
+                <ul class="routines">${monthly.map(r => `<li>${r}</li>`).join('')}</ul>
+              </div>
             </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
 
-            <div id="${emp.id}-daily" class="tab-content active">
-              ${dailyRoutines.length > 0 ? `
-                <ul class="routines">
-                  ${dailyRoutines.map(r => `<li>${r}</li>`).join('')}
-                </ul>
-              ` : '<p style="color: var(--color-dark-gray); font-size: 0.9em;">Nenhuma rotina mapeada</p>'}
-            </div>
+      window.switchTab = function(event, tabId) {
+        const empId = tabId.split('-')[0];
+        document.querySelectorAll(`#${empId}-daily, #${empId}-weekly, #${empId}-monthly`).forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.target.closest('.tabs').querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+      };
 
-            <div id="${emp.id}-weekly" class="tab-content">
-              ${weeklyRoutines.length > 0 ? `
-                <ul class="routines">
-                  ${weeklyRoutines.map(r => `<li>${r}</li>`).join('')}
-                </ul>
-              ` : '<p style="color: var(--color-dark-gray); font-size: 0.9em;">Nenhuma rotina mapeada</p>'}
-            </div>
-
-            <div id="${emp.id}-monthly" class="tab-content">
-              ${monthlyRoutines.length > 0 ? `
-                <ul class="routines">
-                  ${monthlyRoutines.map(r => `<li>${r}</li>`).join('')}
-                </ul>
-              ` : '<p style="color: var(--color-dark-gray); font-size: 0.9em;">Nenhuma rotina mapeada</p>'}
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
+      loadData();
     }
 
-    function switchTab(event, tabId) {
-      const empId = tabId.split('-')[0];
-      document.querySelectorAll(`#${empId}-daily, #${empId}-weekly, #${empId}-monthly`).forEach(el => {
-        el.classList.remove('active');
-      });
-      document.getElementById(tabId).classList.add('active');
-
-      event.target.closest('.tabs').querySelectorAll('.tab-button').forEach(btn => {
-        btn.classList.remove('active');
-      });
-      event.target.classList.add('active');
-    }
-
-    loadData();
+    setTimeout(() => {
+      if (window.supabase) {
+        startApp();
+      } else {
+        window.addEventListener('load', startApp);
+      }
+    }, 500);
   </script>
 </body>
 </html>
