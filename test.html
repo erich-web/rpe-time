@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste Supabase</title>
+  <style>
+    body { font-family: Arial; padding: 40px; background: #f0f0f0; }
+    .box { background: white; padding: 20px; margin: 20px 0; border: 1px solid #ddd; border-radius: 5px; }
+    .success { color: green; font-weight: bold; }
+    .error { color: red; font-weight: bold; }
+    pre { background: #f5f5f5; padding: 10px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>🧪 Teste de Conexão - Supabase</h1>
+
+  <div class="box">
+    <h2>1. Carregamento da biblioteca</h2>
+    <p id="step1">Carregando...</p>
+  </div>
+
+  <div class="box">
+    <h2>2. Inicialização do cliente</h2>
+    <p id="step2">Aguardando...</p>
+  </div>
+
+  <div class="box">
+    <h2>3. Teste de conexão</h2>
+    <p id="step3">Aguardando...</p>
+  </div>
+
+  <div class="box">
+    <h2>4. Carregamento de departamentos</h2>
+    <p id="step4">Aguardando...</p>
+    <pre id="data1"></pre>
+  </div>
+
+  <div class="box">
+    <h2>5. Carregamento de funcionários</h2>
+    <p id="step5">Aguardando...</p>
+    <pre id="data2"></pre>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    async function runTests() {
+      try {
+        document.getElementById('step1').innerHTML = '<span class="success">✓ Biblioteca Supabase carregada</span>';
+
+        const SUPABASE_URL = 'https://jiagjzhldrhemxrvfvey.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_Ysd3ctYx0ttiN27aUHVfwg_GsC35goJ';
+
+        if (!window.supabase) {
+          throw new Error('window.supabase não está definido');
+        }
+
+        const { createClient } = window.supabase;
+        const client = createClient(SUPABASE_URL, SUPABASE_KEY);
+        document.getElementById('step2').innerHTML = '<span class="success">✓ Cliente Supabase inicializado</span>';
+
+        const healthCheck = await client.from('departments').select('count');
+        document.getElementById('step3').innerHTML = '<span class="success">✓ Conexão com Supabase OK</span>';
+
+        const { data: departments, error: deptError } = await client
+          .from('departments')
+          .select('*')
+          .order('name');
+
+        if (deptError) {
+          document.getElementById('step4').innerHTML = `<span class="error">✗ Erro: ${deptError.message}</span>`;
+          document.getElementById('data1').textContent = JSON.stringify(deptError, null, 2);
+        } else {
+          document.getElementById('step4').innerHTML = `<span class="success">✓ ${departments.length} departamentos carregados</span>`;
+          document.getElementById('data1').textContent = JSON.stringify(departments, null, 2);
+        }
+
+        const { data: employees, error: empError } = await client
+          .from('employees')
+          .select('id, name, title, department_id')
+          .limit(5);
+
+        if (empError) {
+          document.getElementById('step5').innerHTML = `<span class="error">✗ Erro: ${empError.message}</span>`;
+          document.getElementById('data2').textContent = JSON.stringify(empError, null, 2);
+        } else {
+          document.getElementById('step5').innerHTML = `<span class="success">✓ ${employees.length} funcionários carregados</span>`;
+          document.getElementById('data2').textContent = JSON.stringify(employees, null, 2);
+        }
+
+      } catch (err) {
+        document.body.innerHTML += `<div class="box"><h2 class="error">❌ ERRO FATAL</h2><pre>${err.message}\n${err.stack}</pre></div>`;
+      }
+    }
+
+    setTimeout(() => {
+      if (window.supabase) {
+        runTests();
+      } else {
+        document.getElementById('step1').innerHTML = '<span class="error">✗ Supabase não carregou</span>';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
